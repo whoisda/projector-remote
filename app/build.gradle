@@ -1,0 +1,9 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'dev.projector.remote'
+ compileSdk 35
+ defaultConfig { applicationId 'dev.projector.remote'; minSdk 25; targetSdk 25; versionCode 1; versionName '0.1.0' }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+ buildTypes { release { minifyEnabled false } }
+}
+dependencies { implementation 'com.google.zxing:core:3.5.3' }
