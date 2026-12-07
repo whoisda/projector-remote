@@ -3,17 +3,17 @@
 An ad-free web remote hosted on an Android projector. Open it from a phone on the same Wi-Fi. Nothing runs on a computer during normal use.
 
 - Physical remote layout: D-pad, OK, Home, Back, Menu, mute, volume, settings and HDMI.
-- Touch area for taps and swipes.
+- Full-screen relative trackpad with a visible on-projector pointer, click and scroll controls.
+- Phone keyboard: Unicode text through Android paste, plus Enter, Backspace and Tab. Select a projector text field first; some apps block paste.
 - Starts at boot as a foreground Android service, with a notification and Wi-Fi/wake locks.
 - Shows its **current IP address and a QR code** in the Projector Remote app. The setup screen appears after boot once networking is ready; a toast and notification report address changes.
 - Pair with a PIN once; the phone's cookie survives projector reboots for 30 days. Saving a PIN forgets paired phones.
-- Optional GPU composition workaround for TG033 firmware that alternates between keystone-corrected and uncorrected frames.
 
 ## Compatibility matters
 
 This initial version targets Android 7.1 / API 25 or newer, specifically a TWD/TG033 Qualcomm MSM8916 projector. Its firmware claims Android 14 but implements API 25.
 
-**This APK needs firmware signed with the public AOSP platform development test certificate** (SHA-256 `C8A2E9BCCF597C2FB6DC66BEE293FC13F2FC47EC77BC6B2B0D52C11F51192AB8`). It requests signature-level `INJECT_EVENTS` and `ACCESS_SURFACE_FLINGER` permissions to control the projector directly. It does not request root or modify the bootloader. A normal production-signed Android device will not grant those permissions. This is not a universal remote APK for all Android TVs.
+**This APK needs firmware signed with the public AOSP platform development test certificate** (SHA-256 `C8A2E9BCCF597C2FB6DC66BEE293FC13F2FC47EC77BC6B2B0D52C11F51192AB8`). It requests signature-level `INJECT_EVENTS` and `SYSTEM_ALERT_WINDOW` permissions to control the projector directly and draw the optional pointer. The pointer overlay cannot take focus or intercept touches and hides after 60 seconds of inactivity. The app does not alter keystone or compositor settings. It does not request root or modify the bootloader. A normal production-signed Android device will not grant those permissions. This is not a universal remote APK for all Android TVs.
 
 The AOSP signing keys used here are intentionally public test keys. They are not anyone's production signing credentials. Installing unrelated apps with these keys on test-signed firmware can grant broad privileges; install software you trust.
 
