@@ -13,7 +13,7 @@ An ad-free web remote hosted on an Android projector. Open it from a phone on th
 
 This initial version targets Android 7.1 / API 25 or newer, specifically a TWD/TG033 Qualcomm MSM8916 projector. Its firmware claims Android 14 but implements API 25.
 
-**This APK needs firmware signed with the public AOSP platform development test certificate** (SHA-256 `C8A2E9BCCF597C2FB6DC66BEE293FC13F2FC47EC77BC6B2B0D52C11F51192AB8`). It requests signature-level `INJECT_EVENTS` and `SYSTEM_ALERT_WINDOW` permissions to control the projector directly and draw the optional pointer. The pointer overlay cannot take focus or intercept touches and hides after 60 seconds of inactivity. The app does not alter keystone or compositor settings. It does not request root or modify the bootloader. A normal production-signed Android device will not grant those permissions. This is not a universal remote APK for all Android TVs.
+**This APK needs firmware signed with the public AOSP platform development test certificate** (SHA-256 `C8A2E9BCCF597C2FB6DC66BEE293FC13F2FC47EC77BC6B2B0D52C11F51192AB8`). It requests signature-level `INJECT_EVENTS` and `SYSTEM_ALERT_WINDOW` permissions to control the projector directly and draw the optional pointer. The pointer overlay cannot take focus or intercept touches and hides after 8 seconds of inactivity. The app does not alter keystone or compositor settings. It does not request root or modify the bootloader. A normal production-signed Android device will not grant those permissions. This is not a universal remote APK for all Android TVs.
 
 The AOSP signing keys used here are intentionally public test keys. They are not anyone's production signing credentials. Installing unrelated apps with these keys on test-signed firmware can grant broad privileges; install software you trust.
 
@@ -48,3 +48,5 @@ Push to `main` or run the GitHub Actions workflow. Java, Gradle and the Android 
 ## License
 
 MIT. ZXing is Apache-2.0 licensed; its notices are included in THIRD_PARTY.md. AOSP test-signing materials are fetched from their original public source during builds and are not embedded in this repository.
+
+Pointer motion uses an authenticated same-origin WebSocket and coalesces stale positions instead of waiting for an HTTP round-trip per move. The HTTP endpoint remains a fallback. Icons are inline SVGs rather than font glyphs. The setup activity respects Android screen timeout; it does not force the display to stay on.

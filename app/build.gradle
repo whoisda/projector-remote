@@ -4,7 +4,7 @@ android {
  compileSdk 35
  // Sideloaded onto Android 7.1 firmware; this is not a Play Store release.
  lint { disable 'ExpiredTargetSdkVersion' }
- defaultConfig { applicationId 'dev.projector.remote'; minSdk 25; targetSdk 25; versionCode 2; versionName '0.2.0' }
+ defaultConfig { applicationId 'dev.projector.remote'; minSdk 25; targetSdk 25; versionCode 3; versionName '0.2.1' }
  compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
  buildTypes { release { minifyEnabled false } }
 }
